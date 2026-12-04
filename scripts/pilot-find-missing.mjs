@@ -10,7 +10,9 @@ import { createClient } from "@supabase/supabase-js";
 
 const SCRIPTS = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(SCRIPTS, "..");
-const WAZO = path.join(ROOT, "..", "wazo-digital");
+const WAZO =
+  process.env.WAZO_APP_DIR?.trim() ||
+  path.join(ROOT, "..", "jacques99e");
 const CONTACTS = path.join(SCRIPTS, "pilot-contacts.json");
 
 function loadEnv() {

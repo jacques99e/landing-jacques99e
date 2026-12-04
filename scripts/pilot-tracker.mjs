@@ -138,6 +138,7 @@ async function syncSupabase(data) {
   function loadEnv() {
     const paths = [
       path.join(ROOT, "..", ".env.local"),
+      path.join(ROOT, "..", "..", "jacques99e", ".env.local"),
       path.join(ROOT, "..", "..", "wazo-digital", ".env.local"),
     ];
     const out = {};

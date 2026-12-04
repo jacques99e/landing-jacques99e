@@ -13,7 +13,9 @@ import path from "path";
 import { fileURLToPath } from "url";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
-const WAZO = path.join(ROOT, "..", "..", "wazo-digital");
+const WAZO =
+  process.env.WAZO_APP_DIR?.trim() ||
+  path.join(ROOT, "..", "..", "jacques99e");
 const GUIDE = "https://wazo-digital.com/guide-pilote";
 const APP = "https://app.wazo-digital.com";
 const REGISTER = "https://wazo-digital.com/register";
@@ -38,6 +40,7 @@ function normalizePhoneForWa(raw) {
   if (!digits) return "";
   if (digits.startsWith("221") || digits.startsWith("225") || digits.startsWith("228")) return digits;
   if (digits.length === 9 && digits.startsWith("7")) return `221${digits}`;
+  if (digits.length === 10 && digits.startsWith("0")) return `233${digits.slice(1)}`;
   if (digits.length === 8) return `228${digits}`;
   return digits;
 }

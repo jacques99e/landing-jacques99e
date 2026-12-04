@@ -30,6 +30,7 @@
     "launch:public": "node scripts/launch-public.mjs",
     "setup:vercel-landing": "powershell -ExecutionPolicy Bypass -File scripts/setup-vercel-landing.ps1",
     "pilot:prospects": "node scripts/pilot-tracker.mjs prospects",
+    "pilot:find-missing": "node scripts/pilot-find-missing.mjs",
     "pilot:actions": "node scripts/pilot-actions.mjs relance",
     "pilot:send": "node scripts/pilot-send.mjs",
     "pilot:sync": "node scripts/pilot-tracker.mjs sync",

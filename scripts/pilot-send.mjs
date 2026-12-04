@@ -10,7 +10,9 @@ import { fileURLToPath } from "url";
 
 const SCRIPTS = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(SCRIPTS, "..");
-const WAZO = path.join(ROOT, "..", "wazo-digital");
+const WAZO =
+  process.env.WAZO_APP_DIR?.trim() ||
+  path.join(ROOT, "..", "jacques99e");
 const GUIDE = "https://wazo-digital.com/guide-pilote";
 const APP = "https://app.wazo-digital.com";
 
@@ -34,6 +36,7 @@ function waLink(phone, text) {
   let digits = String(phone || "").replace(/\D/g, "");
   if (digits.length === 8) digits = `228${digits}`;
   if (digits.length === 9 && digits.startsWith("7")) digits = `221${digits}`;
+  if (digits.length === 10 && digits.startsWith("0")) digits = `233${digits.slice(1)}`;
   const base = digits ? `https://wa.me/${digits}` : "";
   return base ? `${base}?text=${encodeURIComponent(text)}` : "";
 }
@@ -149,10 +152,13 @@ function parseBlocks(output) {
 async function main() {
   const modeArg = (process.argv[2] || "outreach").trim();
   const mode = modeArg === "relance" || modeArg === "incomplete" ? "relance" : "outreach";
+  const requestedSlugs = process.argv.slice(3).map((s) => s.trim().toLowerCase()).filter(Boolean);
   const slugs =
     mode === "relance"
-      ? incompleteSlugs()
-      : process.argv.slice(3).map((s) => s.trim().toLowerCase()).filter(Boolean);
+      ? requestedSlugs.length
+        ? requestedSlugs
+        : incompleteSlugs()
+      : requestedSlugs;
 
   if (mode === "relance" && !slugs.length) {
     console.log("Aucun pilote non terminé à relancer.");
